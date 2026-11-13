@@ -1,0 +1,50 @@
+# --- Secrets / credentials (never commit) ---
+*.key
+*.pem
+*.p12
+*.pfx
+.ssh/
+id_ed25519*
+*.pub
+.env
+.env.*
+auth_credentials
+
+# --- Machine-local omp state (live, not source) ---
+*.db
+*.db-wal
+*.db-shm
+agent.db
+history.db
+models.db
+skill-descriptions.db
+sessions/
+blobs/
+cache/
+predict/
+natives/
+browser-profiles/
+terminal-sessions/
+run/
+logs/
+edit-blackbox.jsonl
+managed-skills/
+
+# --- Builds / deps ---
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+*.exe
+*.dll
+*.so
+*.bin
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Editor ---
+*.swp
+.idea/
+.vscode/

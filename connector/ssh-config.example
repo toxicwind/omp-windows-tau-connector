@@ -1,0 +1,31 @@
+# Drop this block into ~/.ssh/config on the Windows host.
+# It is the single config-forward seam to the sovereign estate box.
+
+# pc — degenerate host (user toxic): tau, thresher, argos live here
+Host pc awrawr-pc yote
+    HostName 100.72.199.93
+    User toxic
+    Port 22
+    ServerAliveInterval 30
+    ServerAliveCountMax 6
+    AddressFamily inet
+
+# pc-ts — Tailscale primary, works when the LAN path drops
+Host pc-ts
+    HostName 100.72.199.93
+    User toxic
+    Port 22
+
+# estate — canonical sovereign host (root): kryptos, NIM, ranch
+Host estate
+    HostName 100.72.199.93
+    User root
+    Port 22
+    ServerAliveInterval 30
+    ServerAliveCountMax 6
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+
+# Services exposed on the estate (reached over the tailnet or -L forward):
+#   thresher (mcpproxy / MCP gateway)  :25127  -> estate.tailc9ac71.ts.net:25127/mcp
+#   argos                                :25254

@@ -1,0 +1,35 @@
+providers:
+  freeinference:
+    baseUrl: https://freeinference.org/v1
+    api: openai-completions
+    apiKey: <REDACTED>
+    discovery:
+      type: openai-models-list
+    modelOverrides:
+      deepseek-v4-flash:
+        thinking:
+          mode: effort
+          efforts: ["minimal", "low", "high", "max"]
+          defaultLevel: low
+      glm-5.3-flash:
+        thinking:
+          mode: effort
+          efforts: ["minimal", "low", "high", "max"]
+          defaultLevel: max
+  freeinference-an:
+    baseUrl: https://freeinference.org/anthropic
+    api: anthropic-messages
+    apiKey: <REDACTED>
+    discovery:
+      type: openai-models-list
+    modelOverrides:
+      deepseek-v4-flash:
+        thinking:
+          mode: budget
+          efforts: ["minimal", "low", "high", "max"]
+      glm-5.3-flash:
+        thinking:
+          mode: budget
+          efforts: ["minimal", "low", "high", "max"]
+          defaultLevel: max
+          requiresEffort: true
